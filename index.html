@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>DanyaX13 · RaidCat · Игры · Арты</title>
+    <title>DanyaX13 · RaidCat · Игры · Музыка</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka+One&display=swap" rel="stylesheet"/>
 
@@ -82,8 +82,8 @@
             border-right-color: #808080 !important;
             border-bottom-color: #808080 !important;
             border-radius: 0 !important;
-            font-size: clamp(8px, 1.2vw, 12px) !important;
-            padding: 8px 0 !important;
+            font-size: clamp(7px, 1vw, 10px) !important;
+            padding: 6px 0 !important;
         }
 
         body.retro .tab-btn:hover {
@@ -140,7 +140,7 @@
             color: #808000 !important;
         }
 
-        body.retro .header h1 .highlight-art {
+        body.retro .header h1 .highlight-music {
             background: none !important;
             -webkit-text-fill-color: #800080 !important;
             color: #800080 !important;
@@ -287,6 +287,13 @@
             box-shadow: none !important;
         }
 
+        body.retro .control-btn.active-music {
+            border-color: #800080 !important;
+            background: #800080 !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+
         body.retro .art-container {
             background: #c0c0c0 !important;
             border: 3px solid #ffffff !important;
@@ -339,6 +346,56 @@
             filter: grayscale(0.8) contrast(1.2) brightness(0.9) !important;
         }
 
+        body.retro .music-section {
+            background: #c0c0c0 !important;
+            border: 3px solid #ffffff !important;
+            border-right-color: #808080 !important;
+            border-bottom-color: #808080 !important;
+            border-radius: 0 !important;
+        }
+
+        body.retro .music-section-title {
+            color: #000000 !important;
+        }
+
+        body.retro .track-name {
+            color: #000000 !important;
+        }
+
+        body.retro .track-link {
+            background: #c0c0c0 !important;
+            color: #000000 !important;
+            border: 2px solid #ffffff !important;
+            border-right-color: #808080 !important;
+            border-bottom-color: #808080 !important;
+            border-radius: 0 !important;
+        }
+
+        body.retro .track-link:hover {
+            background: #d0d0d0 !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        body.retro .music-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        body.retro .music-grid::-webkit-scrollbar-track {
+            background: #c0c0c0 !important;
+            border: 2px solid #ffffff !important;
+            border-right-color: #808080 !important;
+            border-bottom-color: #808080 !important;
+        }
+
+        body.retro .music-grid::-webkit-scrollbar-thumb {
+            background: #808080 !important;
+            border: 2px solid #ffffff !important;
+            border-right-color: #808080 !important;
+            border-bottom-color: #808080 !important;
+            border-radius: 0 !important;
+        }
+
         /* ===== КНОПКИ УПРАВЛЕНИЯ ===== */
         .controls {
             position: fixed;
@@ -381,6 +438,13 @@
         }
 
         .control-btn.active-art {
+            border-color: #ff6b9d;
+            background: rgba(255, 100, 200, 0.15);
+            box-shadow: 0 0 20px rgba(255, 100, 200, 0.15);
+            color: #ff6b9d;
+        }
+
+        .control-btn.active-music {
             border-color: #ff6b9d;
             background: rgba(255, 100, 200, 0.15);
             box-shadow: 0 0 20px rgba(255, 100, 200, 0.15);
@@ -542,6 +606,12 @@
         }
 
         .highlight-art {
+            background: linear-gradient(135deg, #ff6b9d, #c084fc, #66d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .highlight-music {
             background: linear-gradient(135deg, #ff6b9d, #c084fc, #66d9ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -784,6 +854,82 @@
             color: #66d9ff;
         }
 
+        /* ===== МУЗЫКА ===== */
+        .music-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 12px 0 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .music-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .music-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+
+        .music-grid::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .music-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 14px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .music-section-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(13px, 1.6vw, 16px);
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .music-track {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .music-track:last-child {
+            border-bottom: none;
+        }
+
+        .track-name {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(8px, 0.9vw, 11px);
+            color: #ccccdd;
+        }
+
+        .track-link {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(7px, 0.8vw, 9px);
+            color: #66d9ff;
+            text-decoration: none;
+            padding: 4px 12px;
+            background: rgba(0, 200, 255, 0.08);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 200, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .track-link:hover {
+            background: rgba(0, 200, 255, 0.15);
+            border-color: rgba(0, 200, 255, 0.3);
+            transform: scale(1.05);
+        }
+
         /* ===== ОФИЦИАЛЬНЫЙ САЙТ ===== */
         .official-site-block {
             margin-top: 12px;
@@ -870,7 +1016,7 @@
         }
 
         /* ============================================================ */
-        /*  АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ (УВЕЛИЧЕННЫЙ РАЗМЕР)               */
+        /*  АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ                                    */
         /* ============================================================ */
         @media (max-width: 768px) {
             html {
@@ -1014,6 +1160,15 @@
             .stats {
                 margin: 10px 0 16px;
             }
+
+            .music-section {
+                padding: 16px 12px;
+            }
+
+            .track-link {
+                font-size: clamp(8px, 0.9vw, 10px);
+                padding: 6px 14px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1143,6 +1298,28 @@
             .footer-text {
                 font-size: clamp(7px, 0.8vw, 9px);
                 margin-top: 14px;
+            }
+
+            .music-grid {
+                max-height: 350px;
+                gap: 12px;
+            }
+
+            .music-section {
+                padding: 14px 10px;
+            }
+
+            .music-section-title {
+                font-size: clamp(12px, 1.4vw, 14px);
+            }
+
+            .track-name {
+                font-size: clamp(7px, 0.8vw, 9px);
+            }
+
+            .track-link {
+                font-size: clamp(6px, 0.7vw, 8px);
+                padding: 4px 10px;
             }
         }
 
@@ -1277,6 +1454,29 @@
             .stats {
                 margin: 6px 0 10px;
             }
+
+            .music-grid {
+                max-height: 280px;
+                gap: 10px;
+                padding-right: 4px;
+            }
+
+            .music-section {
+                padding: 10px 8px;
+            }
+
+            .music-section-title {
+                font-size: clamp(10px, 1.2vw, 12px);
+            }
+
+            .track-name {
+                font-size: clamp(6px, 0.7vw, 8px);
+            }
+
+            .track-link {
+                font-size: clamp(5px, 0.6vw, 7px);
+                padding: 3px 8px;
+            }
         }
 
         @media (max-width: 800px) and (orientation: landscape) {
@@ -1324,6 +1524,9 @@
                 font-size: 22px;
             }
             .art-image {
+                max-height: 200px;
+            }
+            .music-grid {
                 max-height: 200px;
             }
         }
@@ -1375,6 +1578,13 @@
             .art-caption {
                 font-size: clamp(10px, 1.2vw, 13px);
             }
+            .music-grid {
+                max-height: 450px;
+            }
+            .track-link {
+                font-size: clamp(9px, 0.9vw, 11px);
+                padding: 6px 16px;
+            }
         }
 
         @media (hover: none) {
@@ -1415,6 +1625,12 @@
             .art-image:active {
                 transform: scale(0.98) !important;
             }
+            .track-link:hover {
+                transform: none !important;
+            }
+            .track-link:active {
+                transform: scale(0.95) !important;
+            }
         }
 
         @supports (padding: max(0px)) {
@@ -1435,6 +1651,7 @@
         <button class="control-btn" id="retroBtn">🖥️ СТАРЫЙ СТИЛЬ</button>
         <button class="control-btn" id="langBtn">🇷🇺 RU</button>
         <button class="control-btn" id="artBtn">🎨 Арты</button>
+        <button class="control-btn" id="musicBtn">🎵 Музыка</button>
     </div>
 
     <!-- ===== ОСНОВНОЙ КОНТЕЙНЕР ===== -->
@@ -1571,7 +1788,7 @@
         </div>
 
         <!-- ============================================ -->
-        <!--  ВКЛАДКА 3 — ЛЮБИМЫЕ ИГРЫ                    -->
+        <!--  ВКЛАДКА 3 — ИГРЫ                            -->
         <!-- ============================================ -->
         <div class="tab-content" id="panelGames">
             <div class="header">
@@ -1672,6 +1889,61 @@
                     <span class="country" id="artCountry">🇧🇾 Страна: Беларусь</span>
                 </div>
             </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!--  ВКЛАДКА 5 — МУЗЫКА (открывается кнопкой)    -->
+        <!-- ============================================ -->
+        <div class="tab-content" id="panelMusic">
+            <div class="header">
+                <span class="avatar">🎵</span>
+                <h1><span class="highlight-music" id="musicTitle">МОЯ МУЗЫКА</span></h1>
+                <div class="subtitle" id="musicSubtitle">ВСЕ МОИ ТРЕКИ</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="music-grid">
+                <!-- MOT FUNK серия -->
+                <div class="music-section">
+                    <div class="music-section-title" id="motFunkTitle">🎧 MOT FUNK</div>
+                    <div class="music-track">
+                        <span class="track-name" id="track1">1. MOT FUNK</span>
+                        <a href="https://zvuk.com/track/173211313" target="_blank" class="track-link" id="listenBtn">▶ Слушать</a>
+                    </div>
+                    <div class="music-track">
+                        <span class="track-name" id="track2">2. MOT FUNK 2</span>
+                        <a href="https://zvuk.com/track/173566892" target="_blank" class="track-link" id="listenBtn2">▶ Слушать</a>
+                    </div>
+                    <div class="music-track">
+                        <span class="track-name" id="track3">3. MOT FUNK 3</span>
+                        <a href="https://zvuk.com/track/176642215" target="_blank" class="track-link" id="listenBtn3">▶ Слушать</a>
+                    </div>
+                    <div class="music-track">
+                        <span class="track-name" id="track4">4. MOT FUNK 4</span>
+                        <a href="https://zvuk.com/track/178122927" target="_blank" class="track-link" id="listenBtn4">▶ Слушать</a>
+                    </div>
+                    <div class="music-track">
+                        <span class="track-name" id="track5">5. MOT FUNK 5</span>
+                        <a href="https://zvuk.com/track/182402560" target="_blank" class="track-link" id="listenBtn5">▶ Слушать</a>
+                    </div>
+                </div>
+
+                <!-- Другие треки -->
+                <div class="music-section">
+                    <div class="music-section-title" id="otherTracksTitle">🎶 ДРУГИЕ ТРЕКИ</div>
+                    <div class="music-track">
+                        <span class="track-name" id="trackVent">venternament</span>
+                        <a href="https://zvuk.com/track/174840991" target="_blank" class="track-link" id="listenBtnVent">▶ Слушать</a>
+                    </div>
+                    <div class="music-track">
+                        <span class="track-name" id="trackVena">Venamernanet</span>
+                        <a href="https://zvuk.com/track/176388389" target="_blank" class="track-link" id="listenBtnVena">▶ Слушать</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-text" id="musicFooter">🎵 Все треки доступны на всех площадках</div>
         </div>
 
     </div>
@@ -1794,10 +2066,12 @@
         const tabPurple = document.getElementById('tabPurple');
         const tabGames = document.getElementById('tabGames');
         const tabArt = document.getElementById('artBtn');
+        const tabMusic = document.getElementById('musicBtn');
         const panelGreen = document.getElementById('panelGreen');
         const panelPurple = document.getElementById('panelPurple');
         const panelGames = document.getElementById('panelGames');
         const panelArt = document.getElementById('panelArt');
+        const panelMusic = document.getElementById('panelMusic');
 
         function setTheme(theme) {
             container.classList.remove('green', 'purple');
@@ -1805,10 +2079,12 @@
             tabPurple.className = 'tab-btn';
             tabGames.className = 'tab-btn';
             tabArt.classList.remove('active', 'active-art');
+            tabMusic.classList.remove('active', 'active-music');
             panelGreen.classList.remove('active');
             panelPurple.classList.remove('active');
             panelGames.classList.remove('active');
             panelArt.classList.remove('active');
+            panelMusic.classList.remove('active');
 
             if (theme === 'green') {
                 container.classList.add('green');
@@ -1824,6 +2100,9 @@
             } else if (theme === 'art') {
                 tabArt.classList.add('active', 'active-art');
                 panelArt.classList.add('active');
+            } else if (theme === 'music') {
+                tabMusic.classList.add('active', 'active-music');
+                panelMusic.classList.add('active');
             }
         }
 
@@ -1831,6 +2110,7 @@
         tabPurple.addEventListener('click', () => setTheme('purple'));
         tabGames.addEventListener('click', () => setTheme('games'));
         tabArt.addEventListener('click', () => setTheme('art'));
+        tabMusic.addEventListener('click', () => setTheme('music'));
 
         // ============================================================
         //  РЕТРО-СТИЛЬ
@@ -1930,6 +2210,22 @@
                 author: ['Автор: @felix66670666', 'Author: @felix66670666'],
                 country: ['🇧🇾 Страна: Беларусь', '🇧🇾 Country: Belarus'],
                 btn: ['🎨 Арты', '🎨 Art']
+            },
+            music: {
+                title: ['МОЯ МУЗЫКА', 'MY MUSIC'],
+                subtitle: ['ВСЕ МОИ ТРЕКИ', 'ALL MY TRACKS'],
+                footer: ['🎵 Все треки доступны на всех площадках', '🎵 All tracks available on all platforms'],
+                btn: ['🎵 Музыка', '🎵 Music'],
+                motFunk: ['🎧 MOT FUNK', '🎧 MOT FUNK'],
+                otherTracks: ['🎶 ДРУГИЕ ТРЕКИ', '🎶 OTHER TRACKS'],
+                listen: ['▶ Слушать', '▶ Listen'],
+                track1: ['1. MOT FUNK', '1. MOT FUNK'],
+                track2: ['2. MOT FUNK 2', '2. MOT FUNK 2'],
+                track3: ['3. MOT FUNK 3', '3. MOT FUNK 3'],
+                track4: ['4. MOT FUNK 4', '4. MOT FUNK 4'],
+                track5: ['5. MOT FUNK 5', '5. MOT FUNK 5'],
+                trackVent: ['venternament', 'venternament'],
+                trackVena: ['Venamernanet', 'Venamernanet']
             }
         };
 
@@ -2023,6 +2319,31 @@
             document.getElementById('artCountry').textContent = translations.art.country[lang];
             document.getElementById('artBtn').textContent = translations.art.btn[lang];
 
+            // Музыка
+            document.getElementById('musicTitle').textContent = translations.music.title[lang];
+            document.getElementById('musicSubtitle').textContent = translations.music.subtitle[lang];
+            document.getElementById('musicFooter').textContent = translations.music.footer[lang];
+            document.getElementById('musicBtn').textContent = translations.music.btn[lang];
+
+            // Названия секций
+            document.getElementById('motFunkTitle').textContent = translations.music.motFunk[lang];
+            document.getElementById('otherTracksTitle').textContent = translations.music.otherTracks[lang];
+
+            // Названия треков
+            document.getElementById('track1').textContent = translations.music.track1[lang];
+            document.getElementById('track2').textContent = translations.music.track2[lang];
+            document.getElementById('track3').textContent = translations.music.track3[lang];
+            document.getElementById('track4').textContent = translations.music.track4[lang];
+            document.getElementById('track5').textContent = translations.music.track5[lang];
+            document.getElementById('trackVent').textContent = translations.music.trackVent[lang];
+            document.getElementById('trackVena').textContent = translations.music.trackVena[lang];
+
+            // Кнопки "Слушать"
+            const listenBtns = document.querySelectorAll('.track-link');
+            listenBtns.forEach(el => {
+                el.textContent = translations.music.listen[lang];
+            });
+
             updateRetroButton();
         }
 
@@ -2035,11 +2356,12 @@
 
         applyLanguage();
 
-        console.log('🌿 DanyaX13 (зелёный) / 🔮 RaidCat (фиолетовый) / 🎮 Игры / 🎨 Арты');
+        console.log('🌿 DanyaX13 (зелёный) / 🔮 RaidCat (фиолетовый) / 🎮 Игры / 🎨 Арты / 🎵 Музыка');
         console.log('🖥️ Нажми "СТАРЫЙ СТИЛЬ" для стиля 90-х');
         console.log('🌍 Нажми "RU/EN" для смены языка');
         console.log('✨ Анимированный фон с частицами');
-        console.log('🎨 Кнопка "Арты" находится справа, рядом с переключением языка');
+        console.log('🎨 Кнопка "Арты" находится справа');
+        console.log('🎵 Кнопка "Музыка" находится справа');
     </script>
 </body>
 </html>
