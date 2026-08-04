@@ -2117,13 +2117,15 @@
         // ============================================================
         const retroBtn = document.getElementById('retroBtn');
         let retroActive = false;
-        let langActive = 0; // 0 - RU, 1 - EN, 2 - BE
+        let langActive = 0; // 0 - RU, 1 - EN, 2 - BE, 3 - KZ
 
         function updateRetroButton() {
             if (langActive === 1) {
                 retroBtn.textContent = retroActive ? '🖥️ RETRO (ON)' : '🖥️ RETRO';
             } else if (langActive === 2) {
                 retroBtn.textContent = retroActive ? '🖥️ СТАРЫ СТЫЛЬ (УКЛ)' : '🖥️ СТАРЫ СТЫЛЬ';
+            } else if (langActive === 3) {
+                retroBtn.textContent = retroActive ? '🖥️ ЕСКІ СТИЛЬ (ҚОС)' : '🖥️ ЕСКІ СТИЛЬ';
             } else {
                 retroBtn.textContent = retroActive ? '🖥️ СТАРЫЙ СТИЛЬ (ВКЛ)' : '🖥️ СТАРЫЙ СТИЛЬ';
             }
@@ -2137,97 +2139,97 @@
         });
 
         // ============================================================
-        //  СМЕНА ЯЗЫКА — ПОЛНЫЙ ПЕРЕВОД
+        //  СМЕНА ЯЗЫКА — ПОЛНЫЙ ПЕРЕВОД (4 языка)
         // ============================================================
         const langBtn = document.getElementById('langBtn');
 
         const translations = {
             green: {
-                name: ['DanyaX13', 'DanyaX13', 'DanyaX13'],
-                site: ['— единый сайт', '— all in one', '— адзіны сайт'],
-                subtitle: ['ВСЕ ПРОЕКТЫ В ОДНОМ МЕСТЕ', 'ALL PROJECTS IN ONE PLACE', 'УСЕ ПРАЕКТЫ У АДНЫМ МЕСЦЫ'],
-                subsLabel: ['подписчиков', 'subscribers', 'падпісчыкаў'],
-                officialLabel: ['🌐 ОФИЦИАЛЬНЫЙ САЙТ', '🌐 OFFICIAL SITE', '🌐 АФІЦЫЙНЫ САЙТ'],
-                footer: ['©2026 • DanyaX13', '©2026 • DanyaX13', '©2026 • DanyaX13'],
-                mcName: ['Minecraft', 'Minecraft', 'Minecraft'],
-                mcBadge: ['IP: russianland.fun', 'IP: russianland.fun', 'IP: russianland.fun'],
-                rbName: ['Roblox', 'Roblox', 'Roblox'],
-                rbBadge: ['группа Dani4ka home', 'group Dani4ka home', 'група Dani4ka home'],
-                tgName: ['Telegram', 'Telegram', 'Telegram'],
-                tgBadge: ['@DanyaX13TG2', '@DanyaX13TG2', '@DanyaX13TG2'],
-                ttName: ['TikTok', 'TikTok', 'TikTok'],
-                ttBadge: ['@danyax13tiktok', '@danyax13tiktok', '@danyax13tiktok'],
-                ytName: ['YouTube', 'YouTube', 'YouTube'],
-                ytBadge: ['@DanyaX13', '@DanyaX13', '@DanyaX13'],
-                dcName: ['Discord', 'Discord', 'Discord'],
-                dcBadge: ['сервер', 'server', 'сервер']
+                name: ['DanyaX13', 'DanyaX13', 'DanyaX13', 'DanyaX13'],
+                site: ['— единый сайт', '— all in one', '— адзіны сайт', '— бірыңғай сайт'],
+                subtitle: ['ВСЕ ПРОЕКТЫ В ОДНОМ МЕСТЕ', 'ALL PROJECTS IN ONE PLACE', 'УСЕ ПРАЕКТЫ У АДНЫМ МЕСЦЫ', 'БАРЛЫҚ ЖОБАЛАР БІР ЖЕРДЕ'],
+                subsLabel: ['подписчиков', 'subscribers', 'падпісчыкаў', 'жазылушы'],
+                officialLabel: ['🌐 ОФИЦИАЛЬНЫЙ САЙТ', '🌐 OFFICIAL SITE', '🌐 АФІЦЫЙНЫ САЙТ', '🌐 РЕСМИ САЙТ'],
+                footer: ['©2026 • DanyaX13', '©2026 • DanyaX13', '©2026 • DanyaX13', '©2026 • DanyaX13'],
+                mcName: ['Minecraft', 'Minecraft', 'Minecraft', 'Minecraft'],
+                mcBadge: ['IP: russianland.fun', 'IP: russianland.fun', 'IP: russianland.fun', 'IP: russianland.fun'],
+                rbName: ['Roblox', 'Roblox', 'Roblox', 'Roblox'],
+                rbBadge: ['группа Dani4ka home', 'group Dani4ka home', 'група Dani4ka home', 'Dani4ka home тобы'],
+                tgName: ['Telegram', 'Telegram', 'Telegram', 'Telegram'],
+                tgBadge: ['@DanyaX13TG2', '@DanyaX13TG2', '@DanyaX13TG2', '@DanyaX13TG2'],
+                ttName: ['TikTok', 'TikTok', 'TikTok', 'TikTok'],
+                ttBadge: ['@danyax13tiktok', '@danyax13tiktok', '@danyax13tiktok', '@danyax13tiktok'],
+                ytName: ['YouTube', 'YouTube', 'YouTube', 'YouTube'],
+                ytBadge: ['@DanyaX13', '@DanyaX13', '@DanyaX13', '@DanyaX13'],
+                dcName: ['Discord', 'Discord', 'Discord', 'Discord'],
+                dcBadge: ['сервер', 'server', 'сервер', 'сервер']
             },
             purple: {
-                name: ['RaidCat', 'RaidCat', 'RaidCat'],
-                site: ['— единый сайт', '— all in one', '— адзіны сайт'],
-                subtitle: ['ВСЕ ПРОЕКТЫ В ОДНОМ МЕСТЕ', 'ALL PROJECTS IN ONE PLACE', 'УСЕ ПРАЕКТЫ У АДНЫМ МЕСЦЫ'],
-                subsLabel: ['подписчиков', 'subscribers', 'падпісчыкаў'],
-                officialLabel: ['🌐 ОФИЦИАЛЬНЫЙ САЙТ', '🌐 OFFICIAL SITE', '🌐 АФІЦЫЙНЫ САЙТ'],
-                footer: ['©2026 • Raidcat', '©2026 • Raidcat', '©2026 • Raidcat'],
-                mcName: ['Minecraft', 'Minecraft', 'Minecraft'],
-                mcBadge: ['IP: russianland.fun', 'IP: russianland.fun', 'IP: russianland.fun'],
-                rbName: ['Roblox', 'Roblox', 'Roblox'],
-                rbBadge: ['группа Dani4ka home', 'group Dani4ka home', 'група Dani4ka home'],
-                tgName: ['Telegram', 'Telegram', 'Telegram'],
-                tgBadge: ['@raidcat_tg', '@raidcat_tg', '@raidcat_tg'],
-                ttName: ['TikTok', 'TikTok', 'TikTok'],
-                ttBadge: ['@danyax13tiktok', '@danyax13tiktok', '@danyax13tiktok'],
-                ytName: ['YouTube', 'YouTube', 'YouTube'],
-                ytBadge: ['@RaidCat', '@RaidCat', '@RaidCat'],
-                dcName: ['Discord', 'Discord', 'Discord'],
-                dcBadge: ['сервер', 'server', 'сервер']
+                name: ['RaidCat', 'RaidCat', 'RaidCat', 'RaidCat'],
+                site: ['— единый сайт', '— all in one', '— адзіны сайт', '— бірыңғай сайт'],
+                subtitle: ['ВСЕ ПРОЕКТЫ В ОДНОМ МЕСТЕ', 'ALL PROJECTS IN ONE PLACE', 'УСЕ ПРАЕКТЫ У АДНЫМ МЕСЦЫ', 'БАРЛЫҚ ЖОБАЛАР БІР ЖЕРДЕ'],
+                subsLabel: ['подписчиков', 'subscribers', 'падпісчыкаў', 'жазылушы'],
+                officialLabel: ['🌐 ОФИЦИАЛЬНЫЙ САЙТ', '🌐 OFFICIAL SITE', '🌐 АФІЦЫЙНЫ САЙТ', '🌐 РЕСМИ САЙТ'],
+                footer: ['©2026 • Raidcat', '©2026 • Raidcat', '©2026 • Raidcat', '©2026 • Raidcat'],
+                mcName: ['Minecraft', 'Minecraft', 'Minecraft', 'Minecraft'],
+                mcBadge: ['IP: russianland.fun', 'IP: russianland.fun', 'IP: russianland.fun', 'IP: russianland.fun'],
+                rbName: ['Roblox', 'Roblox', 'Roblox', 'Roblox'],
+                rbBadge: ['группа Dani4ka home', 'group Dani4ka home', 'група Dani4ka home', 'Dani4ka home тобы'],
+                tgName: ['Telegram', 'Telegram', 'Telegram', 'Telegram'],
+                tgBadge: ['@raidcat_tg', '@raidcat_tg', '@raidcat_tg', '@raidcat_tg'],
+                ttName: ['TikTok', 'TikTok', 'TikTok', 'TikTok'],
+                ttBadge: ['@danyax13tiktok', '@danyax13tiktok', '@danyax13tiktok', '@danyax13tiktok'],
+                ytName: ['YouTube', 'YouTube', 'YouTube', 'YouTube'],
+                ytBadge: ['@RaidCat', '@RaidCat', '@RaidCat', '@RaidCat'],
+                dcName: ['Discord', 'Discord', 'Discord', 'Discord'],
+                dcBadge: ['сервер', 'server', 'сервер', 'сервер']
             },
             games: {
-                title: ['ЛЮБИМЫЕ ИГРЫ', 'FAVORITE GAMES', 'ЛЮБІМЫЯ ГУЛЬНІ'],
-                subtitle: ['ВО ЧТО Я ИГРАЮ', 'WHAT I PLAY', 'У ШТО Я ГУЛЯЮ'],
-                footer: ['🎮 Мои любимые игры', '🎮 My favorite games', '🎮 Мае любімыя гульні'],
-                tab: ['🎮 Игры', '🎮 Games', '🎮 Гульні'],
-                pp1: ['Poppy Playtime Chapter 1', 'Poppy Playtime Chapter 1', 'Poppy Playtime Chapter 1'],
-                pp2: ['Poppy Playtime Chapter 2', 'Poppy Playtime Chapter 2', 'Poppy Playtime Chapter 2'],
-                pp3: ['Poppy Playtime Chapter 3', 'Poppy Playtime Chapter 3', 'Poppy Playtime Chapter 3'],
-                pp4: ['Poppy Playtime Chapter 4', 'Poppy Playtime Chapter 4', 'Poppy Playtime Chapter 4'],
-                pp5: ['Poppy Playtime Chapter 5', 'Poppy Playtime Chapter 5', 'Poppy Playtime Chapter 5'],
-                gb1: ['Garden of Banban 1', 'Garden of Banban 1', 'Garden of Banban 1'],
-                gb2: ['Garden of Banban 2', 'Garden of Banban 2', 'Garden of Banban 2'],
-                gb3: ['Garden of Banban 3', 'Garden of Banban 3', 'Garden of Banban 3'],
-                gb4: ['Garden of Banban 4', 'Garden of Banban 4', 'Garden of Banban 4'],
-                gb6: ['Garden of Banban 6', 'Garden of Banban 6', 'Garden of Banban 6'],
-                gb7: ['Garden of Banban 7', 'Garden of Banban 7', 'Garden of Banban 7'],
-                gb8: ['Garden of Banban 8', 'Garden of Banban 8', 'Garden of Banban 8'],
-                mcJava: ['Java Edition', 'Java Edition', 'Java Edition'],
-                mcBedrock: ['Bedrock', 'Bedrock', 'Bedrock'],
-                robloxGames: ['Разные игры', 'Various games', 'Розныя гульні'],
-                gtaStory: ['Сюжет', 'Story', 'Сюжэт'],
-                gtaOnline: ['Online', 'Online', 'Online'],
-                csCompetitive: ['Соревновательный', 'Competitive', 'Спаборніцкі']
+                title: ['ЛЮБИМЫЕ ИГРЫ', 'FAVORITE GAMES', 'ЛЮБІМЫЯ ГУЛЬНІ', 'СҮЙІКТІ ОЙЫНДАР'],
+                subtitle: ['ВО ЧТО Я ИГРАЮ', 'WHAT I PLAY', 'У ШТО Я ГУЛЯЮ', 'МЕН НЕ ОЙНАЙМЫН'],
+                footer: ['🎮 Мои любимые игры', '🎮 My favorite games', '🎮 Мае любімыя гульні', '🎮 Менің сүйікті ойындарым'],
+                tab: ['🎮 Игры', '🎮 Games', '🎮 Гульні', '🎮 Ойындар'],
+                pp1: ['Poppy Playtime Chapter 1', 'Poppy Playtime Chapter 1', 'Poppy Playtime Chapter 1', 'Poppy Playtime Chapter 1'],
+                pp2: ['Poppy Playtime Chapter 2', 'Poppy Playtime Chapter 2', 'Poppy Playtime Chapter 2', 'Poppy Playtime Chapter 2'],
+                pp3: ['Poppy Playtime Chapter 3', 'Poppy Playtime Chapter 3', 'Poppy Playtime Chapter 3', 'Poppy Playtime Chapter 3'],
+                pp4: ['Poppy Playtime Chapter 4', 'Poppy Playtime Chapter 4', 'Poppy Playtime Chapter 4', 'Poppy Playtime Chapter 4'],
+                pp5: ['Poppy Playtime Chapter 5', 'Poppy Playtime Chapter 5', 'Poppy Playtime Chapter 5', 'Poppy Playtime Chapter 5'],
+                gb1: ['Garden of Banban 1', 'Garden of Banban 1', 'Garden of Banban 1', 'Garden of Banban 1'],
+                gb2: ['Garden of Banban 2', 'Garden of Banban 2', 'Garden of Banban 2', 'Garden of Banban 2'],
+                gb3: ['Garden of Banban 3', 'Garden of Banban 3', 'Garden of Banban 3', 'Garden of Banban 3'],
+                gb4: ['Garden of Banban 4', 'Garden of Banban 4', 'Garden of Banban 4', 'Garden of Banban 4'],
+                gb6: ['Garden of Banban 6', 'Garden of Banban 6', 'Garden of Banban 6', 'Garden of Banban 6'],
+                gb7: ['Garden of Banban 7', 'Garden of Banban 7', 'Garden of Banban 7', 'Garden of Banban 7'],
+                gb8: ['Garden of Banban 8', 'Garden of Banban 8', 'Garden of Banban 8', 'Garden of Banban 8'],
+                mcJava: ['Java Edition', 'Java Edition', 'Java Edition', 'Java Edition'],
+                mcBedrock: ['Bedrock', 'Bedrock', 'Bedrock', 'Bedrock'],
+                robloxGames: ['Разные игры', 'Various games', 'Розныя гульні', 'Әртүрлі ойындар'],
+                gtaStory: ['Сюжет', 'Story', 'Сюжэт', 'Сюжет'],
+                gtaOnline: ['Online', 'Online', 'Online', 'Online'],
+                csCompetitive: ['Соревновательный', 'Competitive', 'Спаборніцкі', 'Бәсекелестік']
             },
             art: {
-                title: ['АРТЫ', 'ARTWORKS', 'АРТЫ'],
-                subtitle: ['ГАЛЕРЕЯ РИСУНКОВ', 'GALLERY', 'ГАЛЕРЭЯ МАЛЮНКАЎ'],
-                author: ['Автор: @felix66670666', 'Author: @felix66670666', 'Аўтар: @felix66670666'],
-                country: ['🇧🇾 Страна: Беларусь', '🇧🇾 Country: Belarus', '🇧🇾 Краіна: Беларусь'],
-                btn: ['🎨 Арты', '🎨 Art', '🎨 Арты']
+                title: ['АРТЫ', 'ARTWORKS', 'АРТЫ', 'АРТТАР'],
+                subtitle: ['ГАЛЕРЕЯ РИСУНКОВ', 'GALLERY', 'ГАЛЕРЭЯ МАЛЮНКАЎ', 'СУРЕТТЕР ГАЛЕРЕЯСЫ'],
+                author: ['Автор: @felix66670666', 'Author: @felix66670666', 'Аўтар: @felix66670666', 'Автор: @felix66670666'],
+                country: ['🇧🇾 Страна: Беларусь', '🇧🇾 Country: Belarus', '🇧🇾 Краіна: Беларусь', '🇧🇾 Ел: Беларусь'],
+                btn: ['🎨 Арты', '🎨 Art', '🎨 Арты', '🎨 Арттар']
             },
             music: {
-                title: ['МОЯ МУЗЫКА', 'MY MUSIC', 'МАЯ МУЗЫКА'],
-                subtitle: ['ВСЕ МОИ ТРЕКИ', 'ALL MY TRACKS', 'УСЕ МАЕ ТРЭКІ'],
-                footer: ['🎵 Все треки доступны на всех площадках', '🎵 All tracks available on all platforms', '🎵 Усе трэкі даступныя на ўсіх пляцоўках'],
-                btn: ['🎵 Музыка', '🎵 Music', '🎵 Музыка'],
-                motFunk: ['🎧 MOT FUNK', '🎧 MOT FUNK', '🎧 MOT FUNK'],
-                otherTracks: ['🎶 ДРУГИЕ ТРЕКИ', '🎶 OTHER TRACKS', '🎶 ІНШЫЯ ТРЭКІ'],
-                listen: ['▶ Слушать', '▶ Listen', '▶ Слухаць'],
-                track1: ['1. MOT FUNK', '1. MOT FUNK', '1. MOT FUNK'],
-                track2: ['2. MOT FUNK 2', '2. MOT FUNK 2', '2. MOT FUNK 2'],
-                track3: ['3. MOT FUNK 3', '3. MOT FUNK 3', '3. MOT FUNK 3'],
-                track4: ['4. MOT FUNK 4', '4. MOT FUNK 4', '4. MOT FUNK 4'],
-                track5: ['5. MOT FUNK 5', '5. MOT FUNK 5', '5. MOT FUNK 5'],
-                trackVent: ['venternament', 'venternament', 'venternament'],
-                trackVena: ['Venamernanet', 'Venamernanet', 'Venamernanet']
+                title: ['МОЯ МУЗЫКА', 'MY MUSIC', 'МАЯ МУЗЫКА', 'МЕНІҢ МУЗЫКАМ'],
+                subtitle: ['ВСЕ МОИ ТРЕКИ', 'ALL MY TRACKS', 'УСЕ МАЕ ТРЭКІ', 'МЕНІҢ БАРЛЫҚ ӘНДЕРІМ'],
+                footer: ['🎵 Все треки доступны на всех площадках', '🎵 All tracks available on all platforms', '🎵 Усе трэкі даступныя на ўсіх пляцоўках', '🎵 Барлық әндер барлық платформаларда қолжетімді'],
+                btn: ['🎵 Музыка', '🎵 Music', '🎵 Музыка', '🎵 Музыка'],
+                motFunk: ['🎧 MOT FUNK', '🎧 MOT FUNK', '🎧 MOT FUNK', '🎧 MOT FUNK'],
+                otherTracks: ['🎶 ДРУГИЕ ТРЕКИ', '🎶 OTHER TRACKS', '🎶 ІНШЫЯ ТРЭКІ', '🎶 БАСҚА ӘНДЕР'],
+                listen: ['▶ Слушать', '▶ Listen', '▶ Слухаць', '▶ Тыңдау'],
+                track1: ['1. MOT FUNK', '1. MOT FUNK', '1. MOT FUNK', '1. MOT FUNK'],
+                track2: ['2. MOT FUNK 2', '2. MOT FUNK 2', '2. MOT FUNK 2', '2. MOT FUNK 2'],
+                track3: ['3. MOT FUNK 3', '3. MOT FUNK 3', '3. MOT FUNK 3', '3. MOT FUNK 3'],
+                track4: ['4. MOT FUNK 4', '4. MOT FUNK 4', '4. MOT FUNK 4', '4. MOT FUNK 4'],
+                track5: ['5. MOT FUNK 5', '5. MOT FUNK 5', '5. MOT FUNK 5', '5. MOT FUNK 5'],
+                trackVent: ['venternament', 'venternament', 'venternament', 'venternament'],
+                trackVena: ['Venamernanet', 'Venamernanet', 'Venamernanet', 'Venamernanet']
             }
         };
 
@@ -2350,10 +2352,10 @@
         }
 
         langBtn.addEventListener('click', function() {
-            langActive = (langActive + 1) % 3;
+            langActive = (langActive + 1) % 4;
             this.classList.toggle('active', langActive !== 0);
             
-            const labels = ['🇷🇺 RU', '🇬🇧 EN', '🇧🇾 BE'];
+            const labels = ['🇷🇺 RU', '🇬🇧 EN', '🇧🇾 BE', '🇰🇿 KZ'];
             this.textContent = labels[langActive];
             applyLanguage();
         });
@@ -2362,11 +2364,12 @@
 
         console.log('🌿 DanyaX13 (зелёный) / 🔮 RaidCat (фиолетовый) / 🎮 Игры / 🎨 Арты / 🎵 Музыка');
         console.log('🖥️ Нажми "СТАРЫЙ СТИЛЬ" для стиля 90-х');
-        console.log('🌍 Нажми "RU/EN/BE" для смены языка');
+        console.log('🌍 Нажми "RU/EN/BE/KZ" для смены языка');
         console.log('✨ Анимированный фон с частицами');
         console.log('🎨 Кнопка "Арты" находится справа');
         console.log('🎵 Кнопка "Музыка" находится справа');
         console.log('🇧🇾 Добавлен белорусский язык!');
+        console.log('🇰🇿 Добавлен казахский язык!');
     </script>
 </body>
 </html>
